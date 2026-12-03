@@ -10,6 +10,39 @@ class AIService {
   constructor() {
     this.apiKey = (localStorage.getItem('fluently_gemini_api_key') || '').trim();
     this.engine = localStorage.getItem('fluently_engine') || 'smart-local';
+    this.ready = this.loadEnvConfig();
+  }
+
+  async loadEnvConfig() {
+    if (typeof window === 'undefined' || window.location.protocol === 'file:') {
+      return;
+    }
+
+    try {
+      const response = await fetch('.env', { cache: 'no-store' });
+      if (!response.ok) return;
+
+      const text = await response.text();
+      const lines = text.split(/\r?\n/);
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+
+        const match = trimmed.match(/^(?:api_key|GEMINI_API_KEY|API_KEY)\s*=\s*(.+)$/i);
+        if (!match) continue;
+
+        const parsedKey = match[1].trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+        if (parsedKey && !this.apiKey) {
+          this.apiKey = parsedKey;
+          if (!localStorage.getItem('fluently_engine')) {
+            this.engine = 'gemini';
+          }
+        }
+        break;
+      }
+    } catch (e) {
+      // Ignore if .env is not served or unavailable
+    }
   }
 
   setApiKey(key) {
@@ -69,6 +102,7 @@ class AIService {
   }
 
   async getWritingCritique(text) {
+    await this.ready;
     if (!text || !text.trim()) {
       return window.analyzer.analyze('');
     }
@@ -261,6 +295,7 @@ Output ONLY valid JSON.`
   }
 
   async getDialogueResponse(scenario, chatHistory = [], userMessage = '') {
+    await this.ready;
     // 1. Try Generative AI if key is present
     if (this.apiKey && this.engine !== 'smart-local') {
       try {
@@ -416,6 +451,7 @@ Respond strictly as "${scenario.botRole}". Keep your reply concise (1 to 3 spoke
   }
 
   async getDialogueSuggestions(scenario, chatHistory = [], lastBotMessage = '') {
+    await this.ready;
     // If Gemini key is available, generate dynamic C1 suggestions
     if (this.apiKey && this.engine !== 'smart-local') {
       try {

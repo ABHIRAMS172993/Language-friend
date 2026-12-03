@@ -150,9 +150,15 @@ class FluentlyApp {
     voiceRateLabel.innerText = `${savedVoiceRate}x`;
 
     // Populate initial values
-    geminiKeyInput.value = window.aiService.apiKey || '';
-    engineSelect.value = window.aiService.engine || 'smart-local';
-    geminiGroup.style.display = engineSelect.value === 'gemini' ? 'flex' : 'none';
+    const syncAiSettingsUI = () => {
+      geminiKeyInput.value = window.aiService.apiKey || '';
+      engineSelect.value = window.aiService.engine || 'smart-local';
+      geminiGroup.style.display = engineSelect.value === 'gemini' ? 'flex' : 'none';
+    };
+    syncAiSettingsUI();
+    if (window.aiService.ready) {
+      window.aiService.ready.then(syncAiSettingsUI);
+    }
 
     if (window.speechSynthesis) {
       window.speechSynthesis.onvoiceschanged = () => {
@@ -161,6 +167,7 @@ class FluentlyApp {
     }
 
     openBtn.addEventListener('click', () => {
+      syncAiSettingsUI();
       modal.style.display = 'flex';
       this.populateVoiceSelect();
       this.populateDatabaseInfo();
