@@ -122,7 +122,14 @@ class SpeakingStudio {
         } else {
           this.stopRecording();
         }
-        app.showToast('Microphone error: ' + event.error, 'error');
+        const errorMessages = {
+          network: 'Speech recognition network error. Brave/privacy browsers block Google Speech servers—please use Google Chrome or Microsoft Edge, or check your connection.',
+          'not-allowed': 'Microphone permission denied. Please allow microphone access in your browser site settings.',
+          'service-not-allowed': 'Speech recognition service is blocked by your browser settings.',
+          'no-speech': 'No speech detected. Please try speaking closer to the microphone.',
+          'audio-capture': 'No microphone found. Check that your mic is connected and enabled.'
+        };
+        app.showToast(errorMessages[event.error] || `Microphone error: ${event.error}`, 'error');
       };
 
       this.recognition.onend = () => {

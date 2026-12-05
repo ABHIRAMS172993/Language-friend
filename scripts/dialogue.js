@@ -196,6 +196,20 @@ class DialoguePartner {
         this.inputBox.focus();
       };
 
+      this.recognition.onerror = (e) => {
+        console.warn('Dialogue speech recognition error:', e.error);
+        this.isListening = false;
+        const micBtn = document.getElementById('btn-chat-mic');
+        if (micBtn) {
+          micBtn.style.transform = 'scale(1)';
+          micBtn.classList.remove('listening');
+        }
+        const msg = e.error === 'network'
+          ? 'Speech recognition network error. Brave blocks Google Speech servers—try Google Chrome or Microsoft Edge.'
+          : `Microphone error: ${e.error}`;
+        app.showToast(msg, 'error');
+      };
+
       this.recognition.onend = () => {
         this.isListening = false;
         const micBtn = document.getElementById('btn-chat-mic');
