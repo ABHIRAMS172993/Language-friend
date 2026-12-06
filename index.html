@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fluently - Intermediate English Mastery & Practice Studio</title>
-  <meta name="description" content="Master intermediate English writing, speaking, and reading with real-time AI grammar correction, pronunciation scoring, and interactive dialogue.">
+  <meta name="description"
+    content="Master intermediate English writing, speaking, and reading with real-time AI grammar correction, pronunciation scoring, and interactive dialogue.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css?v=8">
   <link rel="stylesheet" href="styles/modules.css?v=8">
 </head>
+
 <body>
   <!-- App Container -->
   <div class="app-layout">
@@ -21,7 +26,8 @@
     <aside class="sidebar" id="app-sidebar">
       <div class="brand-logo">
         <div class="logo-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="m5 8 6 6"></path>
             <path d="m4 14 6-6 2-3"></path>
             <path d="M2 5h12"></path>
@@ -34,41 +40,64 @@
           <h2>Fluently<span>.ai</span></h2>
           <p>Intermediate Coach</p>
         </div>
-        <button class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close sidebar" title="Close menu">✕</button>
+        <button class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close sidebar"
+          title="Close menu">✕</button>
       </div>
 
       <nav class="nav-menu">
         <button class="nav-item active" data-tab="dashboard" id="nav-dashboard">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="7" height="9" x="3" y="3" rx="1" />
+            <rect width="7" height="5" x="14" y="3" rx="1" />
+            <rect width="7" height="9" x="14" y="12" rx="1" />
+            <rect width="7" height="5" x="3" y="16" rx="1" />
+          </svg>
           <span>Dashboard</span>
         </button>
         <button class="nav-item" data-tab="writing" id="nav-writing">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
           <span>Writing Lab</span>
           <span class="badge">Feedback</span>
         </button>
         <button class="nav-item" data-tab="speaking" id="nav-speaking">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" x2="12" y1="19" y2="22" />
+          </svg>
           <span>Speaking Studio</span>
           <span class="badge live">Mic Live</span>
         </button>
         <button class="nav-item" data-tab="reading" id="nav-reading">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
           <span>Reading Lounge</span>
         </button>
         <button class="nav-item" data-tab="dialogue" id="nav-dialogue">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
           <span>Roleplay Chat</span>
         </button>
         <button class="nav-item" data-tab="vocabulary" id="nav-vocabulary">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+            <path d="M6 6h10" />
+            <path d="M6 10h10" />
+          </svg>
           <span>Vocab & Flashcards</span>
           <span class="badge srs">SRS</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="streak-widget" id="sidebar-streak-widget" onclick="goalsManager.openGoalsModal()" title="View Daily Practice Goals & Streak">
+        <div class="streak-widget" id="sidebar-streak-widget" onclick="goalsManager.openGoalsModal()"
+          title="View Daily Practice Goals & Streak">
           <div class="streak-fire">🔥</div>
           <div>
             <div class="streak-count" id="streak-days">4 Day Streak</div>
@@ -76,7 +105,11 @@
           </div>
         </div>
         <button class="settings-btn" id="btn-open-settings" title="Settings & AI Key">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
           <span>Preferences & AI</span>
         </button>
       </div>
@@ -87,16 +120,18 @@
       <!-- Header Bar -->
       <header class="top-header">
         <div class="header-left">
-          <button class="btn-sidebar-toggle" id="btn-sidebar-toggle" aria-label="Toggle navigation menu" title="Toggle menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button class="btn-sidebar-toggle" id="btn-sidebar-toggle" aria-label="Toggle navigation menu"
+            title="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <div class="header-search">
+          <!-- <div class="header-search">
             <span class="user-level-tag">Level: <strong>B1/B2 Intermediate</strong></span>
-          </div>
+          </div> -->
         </div>
         <div class="header-actions">
           <div class="quick-stat stat-words-stat">
@@ -112,14 +147,15 @@
       </header>
 
       <div class="content-scrollable">
-        
+
         <!-- TAB 1: DASHBOARD -->
         <section class="tab-pane active" id="pane-dashboard">
           <div class="hero-banner">
             <div class="hero-content">
               <span class="hero-chip">🎯 Tailored for Intermediate English Learners</span>
               <h1>Refine your grammar, speak with confidence, read fluently.</h1>
-              <p>Move beyond intermediate hurdles (vocabulary traps, tense consistency, hesitation, and sentence variety) with real-time feedback and smart practice engines.</p>
+              <p>Move beyond intermediate hurdles (vocabulary traps, tense consistency, hesitation, and sentence
+                variety) with real-time feedback and smart practice engines.</p>
               <div class="hero-cta-group">
                 <button class="btn btn-primary" onclick="app.switchTab('writing')">
                   ✍️ Start Writing Session
@@ -137,19 +173,30 @@
                 <div class="radar-header">Skill Progression</div>
                 <div class="skill-meter">
                   <div class="skill-info"><span>Sentence Structure</span><span id="meter-val-structure">78%</span></div>
-                  <div class="meter-bar"><div class="meter-fill" id="meter-bar-structure" style="width: 78%;"></div></div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-structure" style="width: 78%;"></div>
+                  </div>
                 </div>
                 <div class="skill-meter">
-                  <div class="skill-info"><span>Pronunciation & Flow</span><span id="meter-val-speaking">84%</span></div>
-                  <div class="meter-bar"><div class="meter-fill" id="meter-bar-speaking" style="width: 84%;"></div></div>
+                  <div class="skill-info"><span>Pronunciation & Flow</span><span id="meter-val-speaking">84%</span>
+                  </div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-speaking" style="width: 84%;"></div>
+                  </div>
                 </div>
                 <div class="skill-meter">
-                  <div class="skill-info"><span>Advanced Vocabulary (B2/C1)</span><span id="meter-val-vocab">68%</span></div>
-                  <div class="meter-bar"><div class="meter-fill" id="meter-bar-vocab" style="width: 68%;"></div></div>
+                  <div class="skill-info"><span>Advanced Vocabulary (B2/C1)</span><span id="meter-val-vocab">68%</span>
+                  </div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-vocab" style="width: 68%;"></div>
+                  </div>
                 </div>
                 <div class="skill-meter">
-                  <div class="skill-info"><span>Reading Comprehension</span><span id="meter-val-reading">90%</span></div>
-                  <div class="meter-bar"><div class="meter-fill" id="meter-bar-reading" style="width: 90%;"></div></div>
+                  <div class="skill-info"><span>Reading Comprehension</span><span id="meter-val-reading">90%</span>
+                  </div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-reading" style="width: 90%;"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -163,14 +210,16 @@
                 <div>
                   <h3>Daily Fluency Goals & Streak</h3>
                   <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">
-                    Complete daily activities across Writing, Speaking, Reading, and Roleplay to maintain your streak and level up to C1!
+                    Complete daily activities across Writing, Speaking, Reading, and Roleplay to maintain your streak
+                    and level up to C1!
                   </div>
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="goals-badge-pill" id="daily-streak-badge">4 Days</span>
                 <span class="goals-xp-pill" id="daily-total-xp">420 XP</span>
-                <button class="btn btn-sm btn-outline" onclick="goalsManager.openGoalsModal()">Details & History</button>
+                <button class="btn btn-sm btn-outline" onclick="goalsManager.openGoalsModal()">Details &
+                  History</button>
               </div>
             </div>
 
@@ -188,7 +237,8 @@
             <!-- Interactive Task Grid -->
             <div class="goals-tasks-grid">
               <div class="goal-task-item" id="goal-row-writing" onclick="app.switchTab('writing')">
-                <input type="checkbox" id="goal-check-writing" onclick="event.stopPropagation(); goalsManager.logActivity('writing', 30, 'Writing Lab Session')">
+                <input type="checkbox" id="goal-check-writing"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('writing', 30, 'Writing Lab Session')">
                 <div class="goal-task-info">
                   <span class="goal-task-title">✍️ Writing Lab</span>
                   <span class="goal-task-sub">Analyze an essay or note (+30 XP)</span>
@@ -196,7 +246,8 @@
               </div>
 
               <div class="goal-task-item" id="goal-row-speaking" onclick="app.switchTab('speaking')">
-                <input type="checkbox" id="goal-check-speaking" onclick="event.stopPropagation(); goalsManager.logActivity('speaking', 30, 'Speaking Studio Drill')">
+                <input type="checkbox" id="goal-check-speaking"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('speaking', 30, 'Speaking Studio Drill')">
                 <div class="goal-task-info">
                   <span class="goal-task-title">🎙️ Speaking Studio</span>
                   <span class="goal-task-sub">Record a sentence drill (+30 XP)</span>
@@ -204,7 +255,8 @@
               </div>
 
               <div class="goal-task-item" id="goal-row-reading" onclick="app.switchTab('reading')">
-                <input type="checkbox" id="goal-check-reading" onclick="event.stopPropagation(); goalsManager.logActivity('reading', 30, 'Reading Quiz Completed')">
+                <input type="checkbox" id="goal-check-reading"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('reading', 30, 'Reading Quiz Completed')">
                 <div class="goal-task-info">
                   <span class="goal-task-title">📖 Reading Lounge</span>
                   <span class="goal-task-sub">Complete a comprehension quiz (+30 XP)</span>
@@ -212,7 +264,8 @@
               </div>
 
               <div class="goal-task-item" id="goal-row-dialogue" onclick="app.switchTab('dialogue')">
-                <input type="checkbox" id="goal-check-dialogue" onclick="event.stopPropagation(); goalsManager.logActivity('dialogue', 30, 'Roleplay Dialogue')">
+                <input type="checkbox" id="goal-check-dialogue"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('dialogue', 30, 'Roleplay Dialogue')">
                 <div class="goal-task-info">
                   <span class="goal-task-title">💬 Roleplay Partner</span>
                   <span class="goal-task-sub">Exchange 2+ conversational turns (+30 XP)</span>
@@ -222,7 +275,9 @@
 
             <!-- 7-Day History Week Bar -->
             <div>
-              <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Last 7 Days Activity</div>
+              <div
+                style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">
+                Last 7 Days Activity</div>
               <div class="week-history-strip" id="weekly-streak-days">
                 <!-- Populated via goals.js -->
               </div>
@@ -240,7 +295,8 @@
               <div class="card-icon writing-glow">✍️</div>
               <div class="card-tag">Grammar & Structure</div>
               <h3>Writing Lab</h3>
-              <p>Write essays, emails, or daily thoughts. Get instant correction for grammar, redundant words, awkward phrasing, and tone upgrades.</p>
+              <p>Write essays, emails, or daily thoughts. Get instant correction for grammar, redundant words, awkward
+                phrasing, and tone upgrades.</p>
               <span class="card-link">Enter Lab &rarr;</span>
             </div>
 
@@ -248,7 +304,8 @@
               <div class="card-icon speaking-glow">🎙️</div>
               <div class="card-tag">Speech Recognition</div>
               <h3>Speaking Studio</h3>
-              <p>Read natural intermediate sentences aloud or practice spontaneous impromptu speaking. Real-time pronunciation and fluency scoring.</p>
+              <p>Read natural intermediate sentences aloud or practice spontaneous impromptu speaking. Real-time
+                pronunciation and fluency scoring.</p>
               <span class="card-link">Start Speaking &rarr;</span>
             </div>
 
@@ -256,7 +313,8 @@
               <div class="card-icon reading-glow">📖</div>
               <div class="card-tag">Comprehension & Audio</div>
               <h3>Reading Lounge</h3>
-              <p>Engaging B1-B2 graded articles with instant one-click dictionary, native accent audio narration, and comprehension check quizzes.</p>
+              <p>Engaging B1-B2 graded articles with instant one-click dictionary, native accent audio narration, and
+                comprehension check quizzes.</p>
               <span class="card-link">Explore Texts &rarr;</span>
             </div>
 
@@ -264,7 +322,8 @@
               <div class="card-icon dialogue-glow">💬</div>
               <div class="card-tag">Roleplay Simulations</div>
               <h3>Interactive Roleplay</h3>
-              <p>Realistic conversational scenarios (job interview, café, client meeting) with instant sentence fixes and suggested natural responses.</p>
+              <p>Realistic conversational scenarios (job interview, café, client meeting) with instant sentence fixes
+                and suggested natural responses.</p>
               <span class="card-link">Launch Roleplay &rarr;</span>
             </div>
           </div>
@@ -277,7 +336,8 @@
                 <h3>"Expressing Opinions Politely in Professional Settings"</h3>
                 <p>Learn to replace "I think this is bad" with "I have some reservations regarding this approach".</p>
               </div>
-              <button class="btn btn-primary" onclick="writingCoach.loadPrompt('Explain why remote work is better than office work for you, using at least 3 formal transition words (e.g. Furthermore, Consequently, In addition).')">
+              <button class="btn btn-primary"
+                onclick="writingCoach.loadPrompt('Explain why remote work is better than office work for you, using at least 3 formal transition words (e.g. Furthermore, Consequently, In addition).')">
                 Take Challenge
               </button>
             </div>
@@ -292,8 +352,11 @@
               <p>Detect grammar slips, tense inconsistencies, weak vocabulary, and Indian/ESL idioms.</p>
             </div>
             <div class="module-actions">
-              <button class="btn btn-outline" id="btn-save-note" title="Save current essay as a note/draft">💾 Save Note</button>
-              <button class="btn btn-outline" id="btn-open-writing-history" title="View past notes and AI reviews">📚 Notes & History <span class="badge" id="badge-writing-notes-count" style="display:none; margin-left:4px;">0</span></button>
+              <button class="btn btn-outline" id="btn-save-note" title="Save current essay as a note/draft">💾 Save
+                Note</button>
+              <button class="btn btn-outline" id="btn-open-writing-history" title="View past notes and AI reviews">📚
+                Notes & History <span class="badge" id="badge-writing-notes-count"
+                  style="display:none; margin-left:4px;">0</span></button>
               <button class="btn btn-outline" id="btn-writing-prompt">🎲 Topic</button>
               <button class="btn btn-outline" id="btn-sample-writing">Sample</button>
               <button class="btn btn-primary" id="btn-analyze-writing">🔍 Analyze & Correct</button>
@@ -304,7 +367,8 @@
           <div class="prompt-banner" id="active-prompt-banner" style="display:none;">
             <span class="prompt-tag">Active Prompt:</span>
             <span id="active-prompt-text"></span>
-            <button class="btn-close-chip" onclick="document.getElementById('active-prompt-banner').style.display='none'">✕</button>
+            <button class="btn-close-chip"
+              onclick="document.getElementById('active-prompt-banner').style.display='none'">✕</button>
           </div>
 
           <div class="writing-layout">
@@ -312,22 +376,31 @@
             <div class="editor-pane">
               <div class="editor-toolbar">
                 <div class="toolbar-group">
-                  <span class="word-counter"><strong id="editor-word-count">0</strong> words | <strong id="editor-char-count">0</strong> chars</span>
+                  <span class="word-counter"><strong id="editor-word-count">0</strong> words | <strong
+                      id="editor-char-count">0</strong> chars</span>
                 </div>
                 <div class="toolbar-group">
-                  <button class="tool-btn" id="btn-spell-check-quick" title="Scan & Highlight Spelling">🔤 Spell Check</button>
+                  <button class="tool-btn" id="btn-spell-check-quick" title="Scan & Highlight Spelling">🔤 Spell
+                    Check</button>
                   <button class="tool-btn" id="btn-tone-formal" title="Formal Tone">👔 Professional</button>
                   <button class="tool-btn" id="btn-tone-casual" title="Casual Tone">☕ Casual</button>
                   <button class="tool-btn" id="btn-clear-editor" title="Clear Text">🗑️ Clear</button>
                 </div>
               </div>
-              <textarea id="writing-input" placeholder="Type or paste your English text here... (e.g., an email, essay, diary entry, or opinion). The analyzer will highlight spelling errors, grammar mistakes, suggest corrections, and provide an upgraded C1 version!"></textarea>
-              
+              <textarea id="writing-input"
+                placeholder="Type or paste your English text here... (e.g., an email, essay, diary entry, or opinion). The analyzer will highlight spelling errors, grammar mistakes, suggest corrections, and provide an upgraded C1 version!"></textarea>
+
               <div class="editor-quick-prompts">
                 <span class="quick-label">Try quick topics:</span>
-                <button class="chip-btn" onclick="writingCoach.loadPrompt('Describe your proudest professional or personal achievement and what it taught you.')">🏆 My Proudest Achievement</button>
-                <button class="chip-btn" onclick="writingCoach.loadPrompt('Write a formal email asking your manager for permission to attend a 3-day tech workshop.')">📧 Formal Workshop Request</button>
-                <button class="chip-btn" onclick="writingCoach.loadPrompt('Do you believe artificial intelligence will replace human jobs or augment them? Provide 2 reasons.')">🤖 AI in the Workplace</button>
+                <button class="chip-btn"
+                  onclick="writingCoach.loadPrompt('Describe your proudest professional or personal achievement and what it taught you.')">🏆
+                  My Proudest Achievement</button>
+                <button class="chip-btn"
+                  onclick="writingCoach.loadPrompt('Write a formal email asking your manager for permission to attend a 3-day tech workshop.')">📧
+                  Formal Workshop Request</button>
+                <button class="chip-btn"
+                  onclick="writingCoach.loadPrompt('Do you believe artificial intelligence will replace human jobs or augment them? Provide 2 reasons.')">🤖
+                  AI in the Workplace</button>
               </div>
             </div>
 
@@ -367,8 +440,10 @@
 
               <!-- Corrections Tabs -->
               <div class="feedback-tabs">
-                <button class="fb-tab active" data-fbtab="corrections">All Corrections (<span id="count-issues">0</span>)</button>
-                <button class="fb-tab" data-fbtab="spelling">Spelling Check (<span id="count-spelling">0</span>)</button>
+                <button class="fb-tab active" data-fbtab="corrections">All Corrections (<span
+                    id="count-issues">0</span>)</button>
+                <button class="fb-tab" data-fbtab="spelling">Spelling Check (<span
+                    id="count-spelling">0</span>)</button>
                 <button class="fb-tab" data-fbtab="polished">Polished Version (C1)</button>
                 <button class="fb-tab" data-fbtab="vocab-suggestions">Vocab Upgrades</button>
               </div>
@@ -379,7 +454,8 @@
                   <div class="issues-list" id="issues-container">
                     <div class="empty-state">
                       <div class="empty-icon">📝</div>
-                      <p>Type your paragraph on the left and click <strong>"Analyze & Correct"</strong> to inspect grammar, sentence structure, and spelling.</p>
+                      <p>Type your paragraph on the left and click <strong>"Analyze & Correct"</strong> to inspect
+                        grammar, sentence structure, and spelling.</p>
                     </div>
                   </div>
                 </div>
@@ -396,7 +472,8 @@
                   <div class="issues-list" id="spelling-container">
                     <div class="empty-state">
                       <div class="empty-icon">🔤</div>
-                      <p>Click <strong>"Analyze & Correct"</strong> or <strong>"Spell Check"</strong> to inspect word spellings, double consonants, and typos.</p>
+                      <p>Click <strong>"Analyze & Correct"</strong> or <strong>"Spell Check"</strong> to inspect word
+                        spellings, double consonants, and typos.</p>
                     </div>
                   </div>
                 </div>
@@ -430,7 +507,8 @@
           <div class="module-header">
             <div>
               <h2>Speaking Studio & Pronunciation Coach</h2>
-              <p>Practice speaking with real-time Speech Recognition, syllable clarity, and live transcription feedback.</p>
+              <p>Practice speaking with real-time Speech Recognition, syllable clarity, and live transcription feedback.
+              </p>
             </div>
             <div class="module-actions">
               <div class="speaking-mode-toggle">
@@ -463,7 +541,8 @@
               <div class="target-sentence-box">
                 <span class="sentence-instruction">Read this sentence aloud clearly:</span>
                 <h3 class="target-text" id="target-sentence-text">
-                  "Although we encountered several unforeseen obstacles during the rollout, our proactive communication ensured customer satisfaction."
+                  "Although we encountered several unforeseen obstacles during the rollout, our proactive communication
+                  ensured customer satisfaction."
                 </h3>
                 <div class="target-sentence-actions">
                   <button class="btn btn-sm btn-audio" id="btn-listen-target">
@@ -480,11 +559,13 @@
                 </div>
 
                 <div class="mic-controls">
-                  <button class="mic-btn" id="btn-toggle-mic" title="Click to start speaking" aria-label="Toggle microphone">
-                    <svg class="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                      <line x1="12" x2="12" y1="19" y2="22"/>
+                  <button class="mic-btn" id="btn-toggle-mic" title="Click to start speaking"
+                    aria-label="Toggle microphone">
+                    <svg class="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" x2="12" y1="19" y2="22" />
                     </svg>
                   </button>
                   <span id="mic-status-label">Click to Start Speaking</span>
@@ -514,7 +595,8 @@
               <div class="impromptu-prompt-card">
                 <span class="prompt-badge">1-Minute Impromptu Speech</span>
                 <h3 id="impromptu-question">"What is one technology invention you cannot live without, and why?"</h3>
-                <p>Press <strong>Start Speaking</strong>, talk continuously for 30–60 seconds on the topic above. Fluently will transcribe your speech and critique your pace, grammar, and vocabulary.</p>
+                <p>Press <strong>Start Speaking</strong>, talk continuously for 30–60 seconds on the topic above.
+                  Fluently will transcribe your speech and critique your pace, grammar, and vocabulary.</p>
                 <div class="timer-display" id="speaking-timer">00:00</div>
                 <div class="impromptu-actions">
                   <button class="btn btn-outline" id="btn-new-impromptu-topic">🎲 New Prompt</button>
@@ -559,7 +641,8 @@
           <div class="module-header">
             <div>
               <h2>Reading Lounge & Comprehension</h2>
-              <p>Intermediate articles with interactive word definitions, instant native TTS narration, and comprehension checks.</p>
+              <p>Intermediate articles with interactive word definitions, instant native TTS narration, and
+                comprehension checks.</p>
             </div>
             <div class="module-actions">
               <select id="reading-category-select" class="custom-select">
@@ -619,10 +702,12 @@
           <div class="module-header">
             <div>
               <h2>Conversational Roleplay Partner</h2>
-              <p>Practice realistic English dialogues. Fluently corrects every message you send before continuing the conversation.</p>
+              <p>Practice realistic English dialogues. Fluently corrects every message you send before continuing the
+                conversation.</p>
             </div>
             <div class="module-actions">
-              <label for="scenario-select" style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Scenario:</label>
+              <label for="scenario-select"
+                style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Scenario:</label>
               <select id="scenario-select" class="custom-select">
                 <option value="job_interview">💼 Job Interview (Tech / Business)</option>
                 <option value="coffee_shop">☕ Ordering at a London Coffee Shop</option>
@@ -630,7 +715,8 @@
                 <option value="office_debate">🤝 Workplace Collaboration & Polite Disagreement</option>
                 <option value="airport">✈️ Airport Immigration & Customs</option>
               </select>
-              <button class="btn btn-outline btn-sm" id="btn-toggle-auto-speak" title="Toggle automatic speech playback for bot responses">🔊 Voice: ON</button>
+              <button class="btn btn-outline btn-sm" id="btn-toggle-auto-speak"
+                title="Toggle automatic speech playback for bot responses">🔊 Voice: ON</button>
               <button class="btn btn-outline btn-sm" id="btn-restart-chat">🔄 Restart Dialogue</button>
             </div>
           </div>
@@ -643,7 +729,8 @@
                   <h4 id="chat-scenario-title">Job Interview for a Project Role</h4>
                   <span class="scenario-accent-badge" id="chat-accent-badge">🇺🇸 US Professional</span>
                 </div>
-                <p id="chat-scenario-desc">You are being interviewed by Alex, a hiring manager. Answer questions clearly and professionally.</p>
+                <p id="chat-scenario-desc">You are being interviewed by Alex, a hiring manager. Answer questions clearly
+                  and professionally.</p>
               </div>
             </div>
 
@@ -657,9 +744,11 @@
               <div class="chat-suggestions-header">
                 <div class="suggestions-header-left">
                   <span class="suggestions-icon">💡</span>
-                  <span class="suggestions-title"><strong>What could I say next?</strong> <small>(C1 High-Impact Starter Phrases)</small></span>
+                  <span class="suggestions-title"><strong>What could I say next?</strong> <small>(C1 High-Impact Starter
+                      Phrases)</small></span>
                 </div>
-                <button class="btn-refresh-suggestions" id="btn-refresh-suggestions" title="Get new suggestions">🔄 Shuffle Hints</button>
+                <button class="btn-refresh-suggestions" id="btn-refresh-suggestions" title="Get new suggestions">🔄
+                  Shuffle Hints</button>
               </div>
               <div class="chat-suggestions-pills" id="chat-suggestions-pills">
                 <!-- Dynamically populated pills -->
@@ -669,12 +758,16 @@
             <!-- Chat Input with Speech & Grammar Pre-Check -->
             <div class="chat-input-bar">
               <div class="chat-input-wrapper">
-                <textarea id="chat-input-text" rows="2" placeholder="Type your response in English (or click any C1 hint pill above)..."></textarea>
+                <textarea id="chat-input-text" rows="2"
+                  placeholder="Type your response in English (or click any C1 hint pill above)..."></textarea>
                 <button class="chat-mic-btn" id="btn-chat-mic" title="Speak your response">🎙️</button>
               </div>
               <button class="btn btn-primary btn-chat-send" id="btn-send-chat">
                 <span>Send</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" x2="11" y1="2" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
               </button>
             </div>
           </div>
@@ -688,7 +781,8 @@
                 <h2>Vocab & Flashcards SRS Studio</h2>
                 <span class="vocab-srs-chip">🧠 Active Recall &amp; Spaced Repetition</span>
               </div>
-              <p>Master sophisticated C1 power words, idiomatic collocations, and eradicate stubborn ESL traps through deliberate 3D flashcard practice.</p>
+              <p>Master sophisticated C1 power words, idiomatic collocations, and eradicate stubborn ESL traps through
+                deliberate 3D flashcard practice.</p>
             </div>
             <div class="vocab-mode-switcher">
               <button class="vocab-mode-btn active" data-mode="flashcards">
@@ -722,10 +816,12 @@
                 </button>
               </div>
               <div class="deck-actions-group">
-                <button class="btn btn-secondary btn-sm" onclick="vocabStudio.shuffleDeck()" title="Randomize card order">
+                <button class="btn btn-secondary btn-sm" onclick="vocabStudio.shuffleDeck()"
+                  title="Randomize card order">
                   🔀 Shuffle
                 </button>
-                <button class="btn btn-secondary btn-sm" onclick="vocabStudio.resetDeckMastery()" title="Reset mastery scores for this deck">
+                <button class="btn btn-secondary btn-sm" onclick="vocabStudio.resetDeckMastery()"
+                  title="Reset mastery scores for this deck">
                   ↺ Reset
                 </button>
                 <button class="btn btn-primary btn-sm" id="btn-open-add-word">
@@ -749,14 +845,17 @@
             <div class="deck-empty-notice" id="deck-empty-notice" style="display:none;">
               <div class="empty-icon">📭</div>
               <h3>No Words in this Deck Yet</h3>
-              <p>Bookmark words while reading articles in the Reading Lounge, explore the Vocab Matrix, or click "Add Word" to build your custom deck.</p>
-              <button class="btn btn-primary" id="btn-empty-add-word" onclick="document.getElementById('add-word-modal').style.display='flex'">➕ Add Your First Word</button>
+              <p>Bookmark words while reading articles in the Reading Lounge, explore the Vocab Matrix, or click "Add
+                Word" to build your custom deck.</p>
+              <button class="btn btn-primary" id="btn-empty-add-word"
+                onclick="document.getElementById('add-word-modal').style.display='flex'">➕ Add Your First Word</button>
             </div>
 
             <!-- 3D Flashcard Scene -->
             <div class="flashcard-scene" id="flashcard-scene-wrapper">
-              <div class="flashcard-card" id="flashcard-element" onclick="vocabStudio.flipCard()" title="Click to flip card">
-                
+              <div class="flashcard-card" id="flashcard-element" onclick="vocabStudio.flipCard()"
+                title="Click to flip card">
+
                 <!-- CARD FRONT (PROMPT & BASIC TERM) -->
                 <div class="flashcard-face flashcard-front">
                   <div class="card-face-header">
@@ -779,26 +878,35 @@
                   <div class="card-face-header">
                     <span class="card-badge-category" id="card-back-category">Adjective</span>
                     <div class="card-face-actions">
-                      <button class="card-action-btn" id="card-speak-btn" title="Listen to Native Pronunciation">🔊 Listen</button>
+                      <button class="card-action-btn" id="card-speak-btn" title="Listen to Native Pronunciation">🔊
+                        Listen</button>
                       <button class="card-action-btn" id="card-bookmark-btn" title="Toggle Bookmark">⭐ Bookmark</button>
                     </div>
                   </div>
                   <div class="card-back-main">
                     <div class="adv-term-large" id="card-back-word">Paramount / Pivotal</div>
                     <div class="adv-ipa-styled" id="card-back-ipa">/ˈpær.ə.maʊnt/</div>
-                    <div class="card-def-styled" id="card-back-def">More important than anything else; supreme in urgency or significance.</div>
-                    <div class="card-example-box" id="card-back-example">"Maintaining user privacy and security is paramount in our architecture."</div>
+                    <div class="card-def-styled" id="card-back-def">More important than anything else; supreme in
+                      urgency or significance.</div>
+                    <div class="card-example-box" id="card-back-example">"Maintaining user privacy and security is
+                      paramount in our architecture."</div>
                   </div>
                   <div class="card-rating-section">
                     <span class="rating-label">Rate your recall:</span>
                     <div class="rating-buttons-group">
-                      <button class="rating-btn btn-learning" onclick="event.stopPropagation(); vocabStudio.rateCard('learning')" title="Review again soon (1)">
+                      <button class="rating-btn btn-learning"
+                        onclick="event.stopPropagation(); vocabStudio.rateCard('learning')"
+                        title="Review again soon (1)">
                         🔴 Need Practice <kbd>1</kbd>
                       </button>
-                      <button class="rating-btn btn-familiar" onclick="event.stopPropagation(); vocabStudio.rateCard('familiar')" title="Getting familiar (2)">
+                      <button class="rating-btn btn-familiar"
+                        onclick="event.stopPropagation(); vocabStudio.rateCard('familiar')"
+                        title="Getting familiar (2)">
                         🟡 Familiar <kbd>2</kbd>
                       </button>
-                      <button class="rating-btn btn-mastered" onclick="event.stopPropagation(); vocabStudio.rateCard('mastered')" title="Mastered! +15 XP (3)">
+                      <button class="rating-btn btn-mastered"
+                        onclick="event.stopPropagation(); vocabStudio.rateCard('mastered')"
+                        title="Mastered! +15 XP (3)">
                         🟢 Mastered <kbd>3</kbd>
                       </button>
                     </div>
@@ -813,7 +921,8 @@
               <button class="btn btn-secondary" onclick="vocabStudio.prevCard()" title="Previous card (Left Arrow)">
                 &larr; Previous
               </button>
-              <button class="btn btn-primary btn-flip-cta" onclick="vocabStudio.flipCard()" title="Flip card (Spacebar)">
+              <button class="btn btn-primary btn-flip-cta" onclick="vocabStudio.flipCard()"
+                title="Flip card (Spacebar)">
                 🔄 Flip Card
               </button>
               <button class="btn btn-secondary" onclick="vocabStudio.nextCard()" title="Next card (Right Arrow)">
@@ -821,7 +930,9 @@
               </button>
             </div>
             <div class="flashcard-keyboard-tips">
-              <span>⌨️ <strong>Shortcuts:</strong> <code>[Space]</code> Flip Card &nbsp;•&nbsp; <code>[&larr;]</code> Previous &nbsp;•&nbsp; <code>[&rarr;]</code> Next &nbsp;•&nbsp; <code>[1, 2, 3]</code> Rate Recall</span>
+              <span>⌨️ <strong>Shortcuts:</strong> <code>[Space]</code> Flip Card &nbsp;•&nbsp; <code>[&larr;]</code>
+                Previous &nbsp;•&nbsp; <code>[&rarr;]</code> Next &nbsp;•&nbsp; <code>[1, 2, 3]</code> Rate
+                Recall</span>
             </div>
           </div>
 
@@ -836,7 +947,8 @@
                 <button class="matrix-filter-pill" data-filter="saved">⭐ Saved Words</button>
               </div>
               <div class="matrix-search-wrap">
-                <input type="text" id="vocab-search-input" class="search-input" placeholder="Search a word, meaning, or prompt (e.g. 'difficult', 'remember')...">
+                <input type="text" id="vocab-search-input" class="search-input"
+                  placeholder="Search a word, meaning, or prompt (e.g. 'difficult', 'remember')...">
               </div>
             </div>
             <div class="vocab-matrix" id="vocab-cards-grid">
@@ -870,13 +982,15 @@
             <option value="smart-local">Built-in Neural Heuristic Engine (Offline / Instant)</option>
             <option value="gemini">Google Gemini AI API (Cloud Real-time)</option>
           </select>
-          <small class="setting-hint">The built-in engine checks grammar rules, Indianisms, passive voice, and phrasing offline without any API key.</small>
+          <small class="setting-hint">The built-in engine checks grammar rules, Indianisms, passive voice, and phrasing
+            offline without any API key.</small>
         </div>
 
         <div class="setting-group" id="gemini-key-group" style="display:none;">
           <label for="gemini-api-key">Gemini API Key (Optional):</label>
           <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="text-input">
-          <small class="setting-hint">Stored securely in your local browser only. Enables deep conversational LLM critiques.</small>
+          <small class="setting-hint">Stored securely in your local browser only. Enables deep conversational LLM
+            critiques.</small>
         </div>
 
         <div class="setting-group">
@@ -899,10 +1013,12 @@
         <div class="setting-group db-card-setting">
           <label>Local Database (Persistent Storage):</label>
           <div class="db-status-row">
-            <span id="db-status-label"><span style="color:var(--accent-success); font-weight:700;">🟢 Connected (IndexedDB)</span></span>
+            <span id="db-status-label"><span style="color:var(--accent-success); font-weight:700;">🟢 Connected
+                (IndexedDB)</span></span>
             <span id="db-records-count" class="db-stats-badge">Loading...</span>
           </div>
-          <small class="setting-hint">Your chat history, essays, notes, and AI reviews are stored locally in your browser's IndexedDB engine.</small>
+          <small class="setting-hint">Your chat history, essays, notes, and AI reviews are stored locally in your
+            browser's IndexedDB engine.</small>
           <div class="db-actions-row">
             <button class="btn btn-sm btn-outline" id="btn-export-db" type="button">📥 Export Backup (JSON)</button>
             <button class="btn btn-sm btn-danger-outline" id="btn-clear-db" type="button">🗑️ Clear Database</button>
@@ -926,11 +1042,13 @@
       <div class="modal-body">
         <div class="setting-group">
           <label for="save-note-title">Note Title:</label>
-          <input type="text" id="save-note-title" class="text-input" placeholder="e.g., Job Interview Pitch, Letter to Manager...">
+          <input type="text" id="save-note-title" class="text-input"
+            placeholder="e.g., Job Interview Pitch, Letter to Manager...">
         </div>
         <div class="setting-group">
           <label for="save-note-tag">Category / Tag:</label>
-          <input type="text" id="save-note-tag" class="text-input" placeholder="e.g., Business, Essay, Grammar Drill, Daily...">
+          <input type="text" id="save-note-tag" class="text-input"
+            placeholder="e.g., Business, Essay, Grammar Drill, Daily...">
         </div>
         <div class="setting-group">
           <label>Preview:</label>
@@ -938,7 +1056,8 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-secondary" onclick="document.getElementById('save-note-modal').style.display='none'">Cancel</button>
+        <button class="btn btn-secondary"
+          onclick="document.getElementById('save-note-modal').style.display='none'">Cancel</button>
         <button class="btn btn-primary" id="btn-confirm-save-note">💾 Save to Database</button>
       </div>
     </div>
@@ -982,7 +1101,8 @@
       <strong id="popover-word">Word</strong>
       <div style="display:flex; align-items:center; gap:6px;">
         <button class="popover-speak-btn" id="popover-speak-btn" title="Pronounce word">🔊</button>
-        <button class="popover-bookmark-btn" id="popover-bookmark-btn" title="Save to Flashcards Deck">⭐ Bookmark</button>
+        <button class="popover-bookmark-btn" id="popover-bookmark-btn" title="Save to Flashcards Deck">⭐
+          Bookmark</button>
         <button class="popover-close-btn" id="popover-close-btn">✕</button>
       </div>
     </div>
@@ -997,7 +1117,8 @@
       <div class="modal-header">
         <div>
           <h3>➕ Add Custom Flashcard</h3>
-          <p class="modal-subtitle" style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Build your personal spaced repetition vocabulary deck</p>
+          <p class="modal-subtitle" style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Build your
+            personal spaced repetition vocabulary deck</p>
         </div>
         <button class="modal-close" id="btn-close-add-word">✕</button>
       </div>
@@ -1005,11 +1126,13 @@
         <div class="modal-body" style="padding:20px; display:flex; flex-direction:column; gap:14px;">
           <div class="form-group">
             <label for="new-word-term">Advanced Word or Expression: *</label>
-            <input type="text" id="new-word-term" class="text-input" placeholder="e.g. Scrutinize, Bear in mind" required>
+            <input type="text" id="new-word-term" class="text-input" placeholder="e.g. Scrutinize, Bear in mind"
+              required>
           </div>
           <div class="form-group">
             <label for="new-word-basic">Basic Equivalent / Prompt: *</label>
-            <input type="text" id="new-word-basic" class="text-input" placeholder="e.g. Examine carefully, Remember" required>
+            <input type="text" id="new-word-basic" class="text-input" placeholder="e.g. Examine carefully, Remember"
+              required>
           </div>
           <div class="form-group">
             <label for="new-word-ipa">IPA Phonetic Pronunciation (Optional):</label>
@@ -1017,18 +1140,22 @@
           </div>
           <div class="form-group">
             <label for="new-word-def">Clear Definition: *</label>
-            <textarea id="new-word-def" class="text-input" rows="2" placeholder="Explain the exact nuance and usage..." required></textarea>
+            <textarea id="new-word-def" class="text-input" rows="2" placeholder="Explain the exact nuance and usage..."
+              required></textarea>
           </div>
           <div class="form-group">
             <label for="new-word-example">Example Sentence: *</label>
-            <textarea id="new-word-example" class="text-input" rows="2" placeholder="Provide a natural native sentence demonstrating context..." required></textarea>
+            <textarea id="new-word-example" class="text-input" rows="2"
+              placeholder="Provide a natural native sentence demonstrating context..." required></textarea>
           </div>
           <div class="form-group">
             <label for="new-word-category">Category / Part of Speech:</label>
-            <input type="text" id="new-word-category" class="text-input" placeholder="e.g. Verb, Idiom, Collocation, Business">
+            <input type="text" id="new-word-category" class="text-input"
+              placeholder="e.g. Verb, Idiom, Collocation, Business">
           </div>
         </div>
-        <div class="modal-footer" style="padding:14px 20px; border-top:1px solid var(--border-subtle); display:flex; justify-content:flex-end; gap:10px;">
+        <div class="modal-footer"
+          style="padding:14px 20px; border-top:1px solid var(--border-subtle); display:flex; justify-content:flex-end; gap:10px;">
           <button type="button" class="btn btn-secondary" id="btn-cancel-add-word">Cancel</button>
           <button type="submit" class="btn btn-primary">Save to Flashcards</button>
         </div>
@@ -1042,24 +1169,33 @@
       <div class="modal-header">
         <div>
           <h3>🔥 Daily Fluency Goals & Streak</h3>
-          <p class="modal-subtitle" style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Deliberate practice towards C1 Fluency</p>
+          <p class="modal-subtitle" style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">Deliberate
+            practice towards C1 Fluency</p>
         </div>
         <button class="modal-close" onclick="goalsManager.closeGoalsModal()">✕</button>
       </div>
       <div class="modal-body" style="padding:20px; display:flex; flex-direction:column; gap:18px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-secondary); padding:14px 18px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-secondary); padding:14px 18px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
           <div>
-            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">Current Streak</div>
-            <div style="font-size:1.4rem; font-weight:700; color:var(--accent-gold); margin-top:2px;" id="modal-streak-count">🔥 4 Days Active</div>
+            <div
+              style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">
+              Current Streak</div>
+            <div style="font-size:1.4rem; font-weight:700; color:var(--accent-gold); margin-top:2px;"
+              id="modal-streak-count">🔥 4 Days Active</div>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">Intermediate XP</div>
-            <div style="font-size:1.4rem; font-weight:700; color:#93c5fd; margin-top:2px;" id="modal-xp-count">★ 420 XP</div>
+            <div
+              style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">
+              Intermediate XP</div>
+            <div style="font-size:1.4rem; font-weight:700; color:#93c5fd; margin-top:2px;" id="modal-xp-count">★ 420 XP
+            </div>
           </div>
         </div>
 
         <div>
-          <div style="font-weight:600; font-size:0.88rem; margin-bottom:8px; color:var(--text-primary);">Today's Practice Targets</div>
+          <div style="font-weight:600; font-size:0.88rem; margin-bottom:8px; color:var(--text-primary);">Today's
+            Practice Targets</div>
           <div style="display:flex; flex-direction:column; gap:8px;">
             <div class="goal-task-item" onclick="app.switchTab('writing'); goalsManager.closeGoalsModal();">
               <span style="font-size:1.2rem;">✍️</span>
@@ -1099,11 +1235,14 @@
           </div>
         </div>
 
-        <div style="background:rgba(234, 179, 8, 0.08); border:1px solid rgba(234, 179, 8, 0.25); border-radius:var(--radius-sm); padding:12px 14px; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;">
-          💡 <strong>Tip for Intermediate Fluency:</strong> Completing at least 2 distinct practice tracks every day extends your streak and triggers bonus rewards!
+        <div
+          style="background:rgba(234, 179, 8, 0.08); border:1px solid rgba(234, 179, 8, 0.25); border-radius:var(--radius-sm); padding:12px 14px; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;">
+          💡 <strong>Tip for Intermediate Fluency:</strong> Completing at least 2 distinct practice tracks every day
+          extends your streak and triggers bonus rewards!
         </div>
       </div>
-      <div class="modal-footer" style="padding:12px 20px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+      <div class="modal-footer"
+        style="padding:12px 20px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
         <button class="btn btn-secondary btn-sm" onclick="goalsManager.triggerConfetti()">🎉 Celebrate</button>
         <button class="btn btn-primary btn-sm" onclick="goalsManager.closeGoalsModal()">Close</button>
       </div>
@@ -1125,4 +1264,5 @@
   <script src="scripts/flashcards.js?v=8"></script>
   <script src="scripts/app.js?v=8"></script>
 </body>
+
 </html>

@@ -1359,7 +1359,7 @@ kbd {
   display: flex;
   flex-direction: column;
   height: calc(100vh - 200px);
-  min-height: 520px;
+  min-height: 460px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
@@ -1371,6 +1371,7 @@ kbd {
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-shrink: 0;
 }
 
 .scenario-title-row {
@@ -1426,7 +1427,7 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  min-height: 320px;
+  min-height: 0;
 }
 
 .chat-bubble {
@@ -1593,6 +1594,7 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .chat-suggestions-header {
@@ -1714,6 +1716,7 @@ kbd {
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .chat-input-wrapper {
