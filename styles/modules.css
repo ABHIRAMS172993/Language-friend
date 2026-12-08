@@ -591,8 +591,13 @@
   color: var(--accent-danger);
 }
 
-.issue-item.warning .issue-type { color: var(--accent-warning); }
-.issue-item.style .issue-type { color: var(--accent-secondary); }
+.issue-item.warning .issue-type {
+  color: var(--accent-warning);
+}
+
+.issue-item.style .issue-type {
+  color: var(--accent-secondary);
+}
 
 .issue-bad {
   text-decoration: line-through;
@@ -940,9 +945,17 @@
 }
 
 @keyframes pulseRecording {
-  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
-  70% { box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
 }
 
 #mic-status-label {
@@ -988,14 +1001,22 @@
   font-family: var(--font-serif);
 }
 
-.word-correct { color: #10b981; font-weight: 600; }
+.word-correct {
+  color: #10b981;
+  font-weight: 600;
+}
+
 .word-missed {
   color: #ef4444;
   text-decoration: line-through;
   opacity: 0.8;
   font-size: 0.92em;
 }
-.word-extra { color: #f59e0b; font-style: italic; }
+
+.word-extra {
+  color: #f59e0b;
+  font-style: italic;
+}
 
 /* Keyboard shortcut hint badge */
 kbd {
@@ -1006,7 +1027,7 @@ kbd {
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
-  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
   color: var(--text-secondary);
 }
 
@@ -1352,14 +1373,25 @@ kbd {
 /* =========================================================
    4. ROLEPLAY CHAT STYLES
    ========================================================= */
+#pane-dialogue.active {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#pane-dialogue .module-header {
+  flex-shrink: 0;
+  margin-bottom: 14px;
+}
+
 .chat-layout {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 200px);
-  min-height: 460px;
+  flex: 1;
+  min-height: 360px;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
@@ -1552,12 +1584,28 @@ kbd {
   animation: typingBounce 1.4s infinite ease-in-out both;
 }
 
-.typing-dot:nth-child(1) { animation-delay: -0.32s; }
-.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
 
 @keyframes typingBounce {
-  0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
-  40% { transform: scale(1); opacity: 1; background: var(--accent-secondary); }
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+    opacity: 0.4;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+    background: var(--accent-secondary);
+  }
 }
 
 .typing-label {
@@ -1710,7 +1758,7 @@ kbd {
 }
 
 .chat-input-bar {
-  padding: 14px 20px;
+  padding: 12px 20px;
   background: var(--bg-secondary);
   border-top: 1px solid var(--border-subtle);
   display: flex;
@@ -1728,9 +1776,10 @@ kbd {
 
 #chat-input-text {
   width: 100%;
-  padding: 11px 48px 11px 16px;
+  min-height: 44px;
+  padding: 10px 48px 10px 16px;
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-active);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-family: var(--font-main);
@@ -1749,8 +1798,14 @@ kbd {
 }
 
 @keyframes flashPillInsert {
-  0% { background-color: rgba(212, 163, 115, 0.25); border-color: var(--accent-secondary); }
-  100% { background-color: var(--bg-card); }
+  0% {
+    background-color: rgba(212, 163, 115, 0.25);
+    border-color: var(--accent-secondary);
+  }
+
+  100% {
+    background-color: var(--bg-card);
+  }
 }
 
 .chat-mic-btn {
@@ -1768,8 +1823,9 @@ kbd {
 }
 
 .btn-chat-send {
-  height: 42px;
-  padding: 0 18px;
+  height: 44px;
+  padding: 0 20px;
+  flex-shrink: 0;
 }
 
 .active-toggle {
@@ -2112,8 +2168,17 @@ kbd {
 }
 
 @keyframes pulseArrow {
-  0%, 100% { transform: translateY(0); opacity: 0.7; }
-  50% { transform: translateY(4px); opacity: 1; }
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
 }
 
 .card-cue-word {
@@ -2644,8 +2709,13 @@ kbd {
   font-size: 0.95rem;
 }
 
-.feedback-banner.correct .fb-icon { color: #34d399; }
-.feedback-banner.wrong .fb-icon { color: #f87171; }
+.feedback-banner.correct .fb-icon {
+  color: #34d399;
+}
+
+.feedback-banner.wrong .fb-icon {
+  color: #f87171;
+}
 
 .feedback-banner .fb-text {
   font-size: 0.88rem;
@@ -2727,9 +2797,11 @@ kbd {
   .hero-banner {
     grid-template-columns: 1fr;
   }
+
   .writing-layout {
     grid-template-columns: 1fr;
   }
+
   .reading-layout {
     grid-template-columns: 1fr;
   }
@@ -3251,5 +3323,3 @@ kbd {
   font-size: 0.82rem;
   font-weight: 700;
 }
-
-
