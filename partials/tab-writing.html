@@ -1,0 +1,157 @@
+        <!-- TAB 2: WRITING LAB -->
+        <section class="tab-pane" id="pane-writing">
+          <div class="module-header">
+            <div>
+              <h2>Writing Lab & AI Grammar Reviewer</h2>
+              <p>Detect grammar slips, tense inconsistencies, weak vocabulary, and Indian/ESL idioms.</p>
+            </div>
+            <div class="module-actions">
+              <button class="btn btn-outline" id="btn-save-note" title="Save current essay as a note/draft">💾 Save
+                Note</button>
+              <button class="btn btn-outline" id="btn-open-writing-history" title="View past notes and AI reviews">📚
+                Notes & History <span class="badge" id="badge-writing-notes-count"
+                  style="display:none; margin-left:4px;">0</span></button>
+              <button class="btn btn-outline" id="btn-writing-prompt">🎲 Topic</button>
+              <button class="btn btn-outline" id="btn-sample-writing">Sample</button>
+              <button class="btn btn-primary" id="btn-analyze-writing">🔍 Analyze & Correct</button>
+            </div>
+          </div>
+
+          <!-- Prompt Prompt Banner if selected -->
+          <div class="prompt-banner" id="active-prompt-banner" style="display:none;">
+            <span class="prompt-tag">Active Prompt:</span>
+            <span id="active-prompt-text"></span>
+            <button class="btn-close-chip"
+              onclick="document.getElementById('active-prompt-banner').style.display='none'">✕</button>
+          </div>
+
+          <div class="writing-layout">
+            <!-- Left: Text Editor -->
+            <div class="editor-pane">
+              <div class="editor-toolbar">
+                <div class="toolbar-group">
+                  <span class="word-counter"><strong id="editor-word-count">0</strong> words | <strong
+                      id="editor-char-count">0</strong> chars</span>
+                </div>
+                <div class="toolbar-group">
+                  <button class="tool-btn" id="btn-spell-check-quick" title="Scan & Highlight Spelling">🔤 Spell
+                    Check</button>
+                  <button class="tool-btn" id="btn-tone-formal" title="Formal Tone">👔 Professional</button>
+                  <button class="tool-btn" id="btn-tone-casual" title="Casual Tone">☕ Casual</button>
+                  <button class="tool-btn" id="btn-clear-editor" title="Clear Text">🗑️ Clear</button>
+                </div>
+              </div>
+              <textarea id="writing-input"
+                placeholder="Type or paste your English text here... (e.g., an email, essay, diary entry, or opinion). The analyzer will highlight spelling errors, grammar mistakes, suggest corrections, and provide an upgraded C1 version!"></textarea>
+
+              <div class="editor-quick-prompts">
+                <span class="quick-label">Try quick topics:</span>
+                <button class="chip-btn"
+                  onclick="writingCoach.loadPrompt('Describe your proudest professional or personal achievement and what it taught you.')">🏆
+                  My Proudest Achievement</button>
+                <button class="chip-btn"
+                  onclick="writingCoach.loadPrompt('Write a formal email asking your manager for permission to attend a 3-day tech workshop.')">📧
+                  Formal Workshop Request</button>
+                <button class="chip-btn"
+                  onclick="writingCoach.loadPrompt('Do you believe artificial intelligence will replace human jobs or augment them? Provide 2 reasons.')">🤖
+                  AI in the Workplace</button>
+              </div>
+            </div>
+
+            <!-- Right: Real-time Feedback & Breakdown -->
+            <div class="feedback-pane">
+              <!-- Score Overview -->
+              <div class="score-card">
+                <div class="overall-score">
+                  <div class="circle-chart" id="writing-score-circle">
+                    <span id="writing-score-val">--</span>
+                  </div>
+                  <div class="score-label">
+                    <div id="writing-grade-label">Ready to analyze</div>
+                    <small>Overall Fluency Score</small>
+                  </div>
+                </div>
+
+                <div class="mini-metrics">
+                  <div class="metric-item">
+                    <span>Grammar & Syntax</span>
+                    <strong id="metric-grammar">--</strong>
+                  </div>
+                  <div class="metric-item">
+                    <span>Spelling Accuracy</span>
+                    <strong id="metric-spelling">--</strong>
+                  </div>
+                  <div class="metric-item">
+                    <span>Sentence Variety</span>
+                    <strong id="metric-variety">--</strong>
+                  </div>
+                  <div class="metric-item">
+                    <span>Vocabulary Level</span>
+                    <strong id="metric-vocab">--</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corrections Tabs -->
+              <div class="feedback-tabs">
+                <button class="fb-tab active" data-fbtab="corrections">All Corrections (<span
+                    id="count-issues">0</span>)</button>
+                <button class="fb-tab" data-fbtab="spelling">Spelling Check (<span
+                    id="count-spelling">0</span>)</button>
+                <button class="fb-tab" data-fbtab="polished">Polished Version (C1)</button>
+                <button class="fb-tab" data-fbtab="vocab-suggestions">Vocab Upgrades</button>
+              </div>
+
+              <div class="fb-tab-content">
+                <!-- Corrections list -->
+                <div class="fb-pane active" id="fb-pane-corrections">
+                  <div class="issues-list" id="issues-container">
+                    <div class="empty-state">
+                      <div class="empty-icon">📝</div>
+                      <p>Type your paragraph on the left and click <strong>"Analyze & Correct"</strong> to inspect
+                        grammar, sentence structure, and spelling.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dedicated Spelling Check pane -->
+                <div class="fb-pane" id="fb-pane-spelling">
+                  <div class="spelling-action-bar" id="spelling-action-bar" style="display:none;">
+                    <div class="spelling-status-text">
+                      <span class="spelling-badge">🔤 Spelling Review</span>
+                      <span id="spelling-summary-text">0 spelling mistakes found</span>
+                    </div>
+                    <button class="btn btn-sm btn-primary" id="btn-fix-all-spelling">⚡ Fix All Spelling</button>
+                  </div>
+                  <div class="issues-list" id="spelling-container">
+                    <div class="empty-state">
+                      <div class="empty-icon">🔤</div>
+                      <p>Click <strong>"Analyze & Correct"</strong> or <strong>"Spell Check"</strong> to inspect word
+                        spellings, double consonants, and typos.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Polished rewritten version -->
+                <div class="fb-pane" id="fb-pane-polished">
+                  <div class="polished-box">
+                    <div class="polished-header">
+                      <span>✨ Enhanced Native-Speaker Revision:</span>
+                      <button class="btn-copy" id="btn-copy-polished">📋 Copy</button>
+                    </div>
+                    <div class="polished-text" id="polished-text-container">
+                      <p class="text-muted">Polished text will appear here once analyzed.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vocab suggestions -->
+                <div class="fb-pane" id="fb-pane-vocab-suggestions">
+                  <div class="vocab-upgrades-list" id="vocab-upgrades-container">
+                    <p class="text-muted">High-impact B2 &rarr; C1 synonym upgrades will be shown here.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>

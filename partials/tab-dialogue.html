@@ -1,0 +1,75 @@
+        <!-- TAB 5: INTERACTIVE ROLEPLAY CHAT -->
+        <section class="tab-pane" id="pane-dialogue">
+          <div class="module-header">
+            <div>
+              <h2>Conversational Roleplay Partner</h2>
+              <p>Practice realistic English dialogues. Fluently corrects every message you send before continuing the
+                conversation.</p>
+            </div>
+            <div class="module-actions">
+              <label for="scenario-select"
+                style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Scenario:</label>
+              <select id="scenario-select" class="custom-select">
+                <option value="job_interview">💼 Job Interview (Tech / Business)</option>
+                <option value="coffee_shop">☕ Ordering at a London Coffee Shop</option>
+                <option value="hotel_checkin">🏨 Hotel Check-in & Requesting an Upgrade</option>
+                <option value="office_debate">🤝 Workplace Collaboration & Polite Disagreement</option>
+                <option value="airport">✈️ Airport Immigration & Customs</option>
+              </select>
+              <button class="btn btn-outline btn-sm" id="btn-toggle-auto-speak"
+                title="Toggle automatic speech playback for bot responses">🔊 Voice: ON</button>
+              <button class="btn btn-outline btn-sm" id="btn-restart-chat">🔄 Restart Dialogue</button>
+            </div>
+          </div>
+
+          <div class="chat-layout">
+            <div class="chat-scenario-banner">
+              <div class="scenario-icon" id="chat-scenario-icon">💼</div>
+              <div class="scenario-details">
+                <div class="scenario-title-row">
+                  <h4 id="chat-scenario-title">Job Interview for a Project Role</h4>
+                  <span class="scenario-accent-badge" id="chat-accent-badge">🇺🇸 US Professional</span>
+                </div>
+                <p id="chat-scenario-desc">You are being interviewed by Alex, a hiring manager. Answer questions clearly
+                  and professionally.</p>
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="chat-stream" id="chat-stream-box">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- In-line Suggestion Pills ("What could I say next?") -->
+            <div class="chat-suggestions-wrapper" id="chat-suggestions-wrapper">
+              <div class="chat-suggestions-header">
+                <div class="suggestions-header-left">
+                  <span class="suggestions-icon">💡</span>
+                  <span class="suggestions-title"><strong>What could I say next?</strong> <small>(C1 High-Impact Starter
+                      Phrases)</small></span>
+                </div>
+                <button class="btn-refresh-suggestions" id="btn-refresh-suggestions" title="Get new suggestions">🔄
+                  Shuffle Hints</button>
+              </div>
+              <div class="chat-suggestions-pills" id="chat-suggestions-pills">
+                <!-- Dynamically populated pills -->
+              </div>
+            </div>
+
+            <!-- Chat Input with Speech & Grammar Pre-Check -->
+            <div class="chat-input-bar">
+              <div class="chat-input-wrapper">
+                <textarea id="chat-input-text" rows="2"
+                  placeholder="Type your response in English (or click any C1 hint pill above)..."></textarea>
+                <button class="chat-mic-btn" id="btn-chat-mic" title="Speak your response">🎙️</button>
+              </div>
+              <button class="btn btn-primary btn-chat-send" id="btn-send-chat">
+                <span>Send</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" x2="11" y1="2" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>

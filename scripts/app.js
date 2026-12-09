@@ -362,7 +362,22 @@ class FluentlyApp {
   }
 }
 
+async function loadHtmlPartials() {
+  const placeholders = Array.from(document.querySelectorAll('[data-include]'));
+  await Promise.all(
+    placeholders.map(async (el) => {
+      const path = el.getAttribute('data-include');
+      const response = await fetch(path);
+      if (!response.ok) {
+        throw new Error(`Failed to load HTML partial: ${path} (${response.status})`);
+      }
+      el.outerHTML = await response.text();
+    })
+  );
+}
+
 // Bootstrap on DOM ready
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadHtmlPartials();
   window.app = new FluentlyApp();
 });

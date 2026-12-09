@@ -1,0 +1,60 @@
+        <!-- TAB 4: READING LOUNGE -->
+        <section class="tab-pane" id="pane-reading">
+          <div class="module-header">
+            <div>
+              <h2>Reading Lounge & Comprehension</h2>
+              <p>Intermediate articles with interactive word definitions, instant native TTS narration, and
+                comprehension checks.</p>
+            </div>
+            <div class="module-actions">
+              <select id="reading-category-select" class="custom-select">
+                <option value="all">All Articles</option>
+                <option value="culture">Culture & Society</option>
+                <option value="tech">Technology & Future</option>
+                <option value="business">Workplace & Careers</option>
+                <option value="psychology">Mindset & Habits</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="reading-layout">
+            <!-- Article Selector List -->
+            <div class="articles-sidebar">
+              <div class="articles-list" id="articles-list-container">
+                <!-- Injected via reading.js -->
+              </div>
+            </div>
+
+            <!-- Article Viewer -->
+            <div class="article-reader-pane">
+              <div class="reader-toolbar">
+                <div class="reader-meta">
+                  <span class="article-level-badge" id="reader-level">B2 Intermediate</span>
+                  <span class="read-time" id="reader-time">⏱️ 3 min read</span>
+                </div>
+                <div class="reader-tools">
+                  <button class="btn btn-sm btn-outline" id="btn-read-aloud">🔊 Listen Article</button>
+                  <button class="btn btn-sm btn-outline" id="btn-font-size">Aa Text Size</button>
+                </div>
+              </div>
+
+              <article class="article-body" id="article-content-display">
+                <h2 id="article-title-heading">Select an article to begin reading</h2>
+                <div id="article-paragraphs">
+                  <!-- Text with clickable word tooltips -->
+                </div>
+              </article>
+
+              <!-- Comprehension Quiz Accordion -->
+              <div class="quiz-container" id="reading-quiz-card" style="display:none;">
+                <div class="quiz-header">
+                  <h3>🧠 Quick Comprehension Check</h3>
+                  <span>Test how well you grasped the key ideas</span>
+                </div>
+                <div id="quiz-questions-list"></div>
+                <button class="btn btn-primary" id="btn-submit-quiz">Check Quiz Answers</button>
+                <div id="quiz-result-feedback"></div>
+              </div>
+            </div>
+          </div>
+        </section>

@@ -1,0 +1,190 @@
+        <!-- TAB 6: VOCABULARY & FLASHCARDS SRS STUDIO -->
+        <section class="tab-pane" id="pane-vocabulary">
+          <div class="module-header vocab-main-header">
+            <div>
+              <div class="vocab-title-row">
+                <h2>Vocab & Flashcards SRS Studio</h2>
+                <span class="vocab-srs-chip">🧠 Active Recall &amp; Spaced Repetition</span>
+              </div>
+              <p>Master sophisticated C1 power words, idiomatic collocations, and eradicate stubborn ESL traps through
+                deliberate 3D flashcard practice.</p>
+            </div>
+            <div class="vocab-mode-switcher">
+              <button class="vocab-mode-btn active" data-mode="flashcards">
+                🗂️ Flashcard Trainer
+              </button>
+              <button class="vocab-mode-btn" data-mode="matrix">
+                📚 Explorer Matrix
+              </button>
+              <button class="vocab-mode-btn" data-mode="quiz">
+                🎯 Collocation Quiz
+              </button>
+            </div>
+          </div>
+
+          <!-- SUBVIEW 1: INTERACTIVE 3D FLASHCARDS -->
+          <div class="vocab-subview active" id="vocab-view-flashcards">
+            <!-- Deck Selector & Actions Bar -->
+            <div class="deck-selector-bar">
+              <div class="deck-chips-scroll">
+                <button class="deck-select-chip active" data-deck="c1_upgrades">
+                  🌟 B2 &rarr; C1 Upgrades
+                </button>
+                <button class="deck-select-chip" data-deck="collocations">
+                  🤝 Collocations &amp; Phrasals
+                </button>
+                <button class="deck-select-chip" data-deck="esl_traps">
+                  ⚠️ ESL Trap Buster
+                </button>
+                <button class="deck-select-chip" data-deck="saved">
+                  ⭐ My Saved Words <span class="deck-badge" id="saved-deck-count-badge">3</span>
+                </button>
+              </div>
+              <div class="deck-actions-group">
+                <button class="btn btn-secondary btn-sm" onclick="vocabStudio.shuffleDeck()"
+                  title="Randomize card order">
+                  🔀 Shuffle
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="vocabStudio.resetDeckMastery()"
+                  title="Reset mastery scores for this deck">
+                  ↺ Reset
+                </button>
+                <button class="btn btn-primary btn-sm" id="btn-open-add-word">
+                  ➕ Add Word
+                </button>
+              </div>
+            </div>
+
+            <!-- Deck Mastery Bar & Progress -->
+            <div class="deck-progress-wrapper">
+              <div class="deck-progress-info">
+                <span class="card-counter" id="card-index-counter">Card 1 of 20</span>
+                <span class="mastery-counter" id="deck-mastery-text">Mastery: 0 / 20 (0%)</span>
+              </div>
+              <div class="deck-mastery-track">
+                <div class="deck-mastery-fill" id="deck-mastery-bar-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Empty Deck Notice -->
+            <div class="deck-empty-notice" id="deck-empty-notice" style="display:none;">
+              <div class="empty-icon">📭</div>
+              <h3>No Words in this Deck Yet</h3>
+              <p>Bookmark words while reading articles in the Reading Lounge, explore the Vocab Matrix, or click "Add
+                Word" to build your custom deck.</p>
+              <button class="btn btn-primary" id="btn-empty-add-word"
+                onclick="document.getElementById('add-word-modal').style.display='flex'">➕ Add Your First Word</button>
+            </div>
+
+            <!-- 3D Flashcard Scene -->
+            <div class="flashcard-scene" id="flashcard-scene-wrapper">
+              <div class="flashcard-card" id="flashcard-element" onclick="vocabStudio.flipCard()"
+                title="Click to flip card">
+
+                <!-- CARD FRONT (PROMPT & BASIC TERM) -->
+                <div class="flashcard-face flashcard-front">
+                  <div class="card-face-header">
+                    <span class="card-badge-category" id="card-front-category">Category</span>
+                    <span id="card-front-mastery"><span class="status-badge">New</span></span>
+                  </div>
+                  <div class="card-prompt-wrapper">
+                    <div class="card-prompt-label">Target Prompt:</div>
+                    <div class="card-prompt-text" id="card-front-prompt">Replace: "Very important"</div>
+                    <div class="card-cue-arrow">&darr;</div>
+                    <div class="card-cue-word" id="card-front-word">Click to Reveal C1 Term</div>
+                  </div>
+                  <div class="card-face-footer">
+                    <span class="flip-hint">👆 Click or press <strong>[Space]</strong> to flip</span>
+                  </div>
+                </div>
+
+                <!-- CARD BACK (ADVANCED C1 TERM, IPA, DEF, EXAMPLE) -->
+                <div class="flashcard-face flashcard-back">
+                  <div class="card-face-header">
+                    <span class="card-badge-category" id="card-back-category">Adjective</span>
+                    <div class="card-face-actions">
+                      <button class="card-action-btn" id="card-speak-btn" title="Listen to Native Pronunciation">🔊
+                        Listen</button>
+                      <button class="card-action-btn" id="card-bookmark-btn" title="Toggle Bookmark">⭐ Bookmark</button>
+                    </div>
+                  </div>
+                  <div class="card-back-main">
+                    <div class="adv-term-large" id="card-back-word">Paramount / Pivotal</div>
+                    <div class="adv-ipa-styled" id="card-back-ipa">/ˈpær.ə.maʊnt/</div>
+                    <div class="card-def-styled" id="card-back-def">More important than anything else; supreme in
+                      urgency or significance.</div>
+                    <div class="card-example-box" id="card-back-example">"Maintaining user privacy and security is
+                      paramount in our architecture."</div>
+                  </div>
+                  <div class="card-rating-section">
+                    <span class="rating-label">Rate your recall:</span>
+                    <div class="rating-buttons-group">
+                      <button class="rating-btn btn-learning"
+                        onclick="event.stopPropagation(); vocabStudio.rateCard('learning')"
+                        title="Review again soon (1)">
+                        🔴 Need Practice <kbd>1</kbd>
+                      </button>
+                      <button class="rating-btn btn-familiar"
+                        onclick="event.stopPropagation(); vocabStudio.rateCard('familiar')"
+                        title="Getting familiar (2)">
+                        🟡 Familiar <kbd>2</kbd>
+                      </button>
+                      <button class="rating-btn btn-mastered"
+                        onclick="event.stopPropagation(); vocabStudio.rateCard('mastered')"
+                        title="Mastered! +15 XP (3)">
+                        🟢 Mastered <kbd>3</kbd>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Flashcard Navigation Controls Bar -->
+            <div class="flashcard-controls" id="flashcard-controls-bar">
+              <button class="btn btn-secondary" onclick="vocabStudio.prevCard()" title="Previous card (Left Arrow)">
+                &larr; Previous
+              </button>
+              <button class="btn btn-primary btn-flip-cta" onclick="vocabStudio.flipCard()"
+                title="Flip card (Spacebar)">
+                🔄 Flip Card
+              </button>
+              <button class="btn btn-secondary" onclick="vocabStudio.nextCard()" title="Next card (Right Arrow)">
+                Next &rarr;
+              </button>
+            </div>
+            <div class="flashcard-keyboard-tips">
+              <span>⌨️ <strong>Shortcuts:</strong> <code>[Space]</code> Flip Card &nbsp;•&nbsp; <code>[&larr;]</code>
+                Previous &nbsp;•&nbsp; <code>[&rarr;]</code> Next &nbsp;•&nbsp; <code>[1, 2, 3]</code> Rate
+                Recall</span>
+            </div>
+          </div>
+
+          <!-- SUBVIEW 2: VOCABULARY MATRIX EXPLORER -->
+          <div class="vocab-subview" id="vocab-view-matrix">
+            <div class="matrix-filter-bar">
+              <div class="matrix-filter-chips">
+                <button class="matrix-filter-pill active" data-filter="all">All Expressions</button>
+                <button class="matrix-filter-pill" data-filter="c1">🌟 C1 Upgrades</button>
+                <button class="matrix-filter-pill" data-filter="collocations">🤝 Collocations</button>
+                <button class="matrix-filter-pill" data-filter="esl">⚠️ ESL Traps</button>
+                <button class="matrix-filter-pill" data-filter="saved">⭐ Saved Words</button>
+              </div>
+              <div class="matrix-search-wrap">
+                <input type="text" id="vocab-search-input" class="search-input"
+                  placeholder="Search a word, meaning, or prompt (e.g. 'difficult', 'remember')...">
+              </div>
+            </div>
+            <div class="vocab-matrix" id="vocab-cards-grid">
+              <!-- Populated via FlashcardStudio -->
+            </div>
+          </div>
+
+          <!-- SUBVIEW 3: COLLOCATION CHALLENGE QUIZ -->
+          <div class="vocab-subview" id="vocab-view-quiz">
+            <div id="colloc-quiz-container">
+              <!-- Populated via FlashcardStudio -->
+            </div>
+          </div>
+        </section>

@@ -1,0 +1,195 @@
+        <!-- TAB 1: DASHBOARD -->
+        <section class="tab-pane active" id="pane-dashboard">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <span class="hero-chip">🎯 Tailored for Intermediate English Learners</span>
+              <h1>Refine your grammar, speak with confidence, read fluently.</h1>
+              <p>Move beyond intermediate hurdles (vocabulary traps, tense consistency, hesitation, and sentence
+                variety) with real-time feedback and smart practice engines.</p>
+              <div class="hero-cta-group">
+                <button class="btn btn-primary" onclick="app.switchTab('writing')">
+                  ✍️ Start Writing Session
+                </button>
+                <button class="btn btn-secondary" onclick="app.switchTab('speaking')">
+                  🎙️ Practice Speaking
+                </button>
+                <button class="btn btn-secondary" onclick="app.switchTab('vocabulary')">
+                  🗂️ SRS Flashcards
+                </button>
+              </div>
+            </div>
+            <div class="hero-graphic">
+              <div class="radar-card">
+                <div class="radar-header">Skill Progression</div>
+                <div class="skill-meter">
+                  <div class="skill-info"><span>Sentence Structure</span><span id="meter-val-structure">78%</span></div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-structure" style="width: 78%;"></div>
+                  </div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-info"><span>Pronunciation & Flow</span><span id="meter-val-speaking">84%</span>
+                  </div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-speaking" style="width: 84%;"></div>
+                  </div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-info"><span>Advanced Vocabulary (B2/C1)</span><span id="meter-val-vocab">68%</span>
+                  </div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-vocab" style="width: 68%;"></div>
+                  </div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-info"><span>Reading Comprehension</span><span id="meter-val-reading">90%</span>
+                  </div>
+                  <div class="meter-bar">
+                    <div class="meter-fill" id="meter-bar-reading" style="width: 90%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Goals & Streak Tracking Interactive Panel -->
+          <div class="dashboard-goals-panel">
+            <div class="goals-panel-header">
+              <div class="goals-panel-title">
+                <span style="font-size: 1.5rem;">🔥</span>
+                <div>
+                  <h3>Daily Fluency Goals & Streak</h3>
+                  <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">
+                    Complete daily activities across Writing, Speaking, Reading, and Roleplay to maintain your streak
+                    and level up to C1!
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="goals-badge-pill" id="daily-streak-badge">4 Days</span>
+                <span class="goals-xp-pill" id="daily-total-xp">420 XP</span>
+                <button class="btn btn-sm btn-outline" onclick="goalsManager.openGoalsModal()">Details &
+                  History</button>
+              </div>
+            </div>
+
+            <!-- Goal Progress Bar -->
+            <div class="goals-progress-overview">
+              <div class="goals-progress-header">
+                <span>Today's Practice Target</span>
+                <span style="font-weight:700; color:var(--text-primary);" id="daily-goal-pct">0%</span>
+              </div>
+              <div class="goals-progress-bar-bg">
+                <div class="goals-progress-bar-fill" id="daily-goal-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Interactive Task Grid -->
+            <div class="goals-tasks-grid">
+              <div class="goal-task-item" id="goal-row-writing" onclick="app.switchTab('writing')">
+                <input type="checkbox" id="goal-check-writing"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('writing', 30, 'Writing Lab Session')">
+                <div class="goal-task-info">
+                  <span class="goal-task-title">✍️ Writing Lab</span>
+                  <span class="goal-task-sub">Analyze an essay or note (+30 XP)</span>
+                </div>
+              </div>
+
+              <div class="goal-task-item" id="goal-row-speaking" onclick="app.switchTab('speaking')">
+                <input type="checkbox" id="goal-check-speaking"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('speaking', 30, 'Speaking Studio Drill')">
+                <div class="goal-task-info">
+                  <span class="goal-task-title">🎙️ Speaking Studio</span>
+                  <span class="goal-task-sub">Record a sentence drill (+30 XP)</span>
+                </div>
+              </div>
+
+              <div class="goal-task-item" id="goal-row-reading" onclick="app.switchTab('reading')">
+                <input type="checkbox" id="goal-check-reading"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('reading', 30, 'Reading Quiz Completed')">
+                <div class="goal-task-info">
+                  <span class="goal-task-title">📖 Reading Lounge</span>
+                  <span class="goal-task-sub">Complete a comprehension quiz (+30 XP)</span>
+                </div>
+              </div>
+
+              <div class="goal-task-item" id="goal-row-dialogue" onclick="app.switchTab('dialogue')">
+                <input type="checkbox" id="goal-check-dialogue"
+                  onclick="event.stopPropagation(); goalsManager.logActivity('dialogue', 30, 'Roleplay Dialogue')">
+                <div class="goal-task-info">
+                  <span class="goal-task-title">💬 Roleplay Partner</span>
+                  <span class="goal-task-sub">Exchange 2+ conversational turns (+30 XP)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7-Day History Week Bar -->
+            <div>
+              <div
+                style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">
+                Last 7 Days Activity</div>
+              <div class="week-history-strip" id="weekly-streak-days">
+                <!-- Populated via goals.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Hub Cards -->
+          <div class="section-title">
+            <h2>Select Your Practice Track</h2>
+            <p>Pick a core skill to sharpen right now</p>
+          </div>
+
+          <div class="cards-grid">
+            <div class="feature-card" onclick="app.switchTab('writing')">
+              <div class="card-icon writing-glow">✍️</div>
+              <div class="card-tag">Grammar & Structure</div>
+              <h3>Writing Lab</h3>
+              <p>Write essays, emails, or daily thoughts. Get instant correction for grammar, redundant words, awkward
+                phrasing, and tone upgrades.</p>
+              <span class="card-link">Enter Lab &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="app.switchTab('speaking')">
+              <div class="card-icon speaking-glow">🎙️</div>
+              <div class="card-tag">Speech Recognition</div>
+              <h3>Speaking Studio</h3>
+              <p>Read natural intermediate sentences aloud or practice spontaneous impromptu speaking. Real-time
+                pronunciation and fluency scoring.</p>
+              <span class="card-link">Start Speaking &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="app.switchTab('reading')">
+              <div class="card-icon reading-glow">📖</div>
+              <div class="card-tag">Comprehension & Audio</div>
+              <h3>Reading Lounge</h3>
+              <p>Engaging B1-B2 graded articles with instant one-click dictionary, native accent audio narration, and
+                comprehension check quizzes.</p>
+              <span class="card-link">Explore Texts &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="app.switchTab('dialogue')">
+              <div class="card-icon dialogue-glow">💬</div>
+              <div class="card-tag">Roleplay Simulations</div>
+              <h3>Interactive Roleplay</h3>
+              <p>Realistic conversational scenarios (job interview, café, client meeting) with instant sentence fixes
+                and suggested natural responses.</p>
+              <span class="card-link">Launch Roleplay &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Daily Recommended Challenge -->
+          <div class="challenge-card">
+            <div class="challenge-badge">Daily Intermediate Challenge</div>
+            <div class="challenge-body">
+              <div>
+                <h3>"Expressing Opinions Politely in Professional Settings"</h3>
+                <p>Learn to replace "I think this is bad" with "I have some reservations regarding this approach".</p>
+              </div>
+              <button class="btn btn-primary"
+                onclick="writingCoach.loadPrompt('Explain why remote work is better than office work for you, using at least 3 formal transition words (e.g. Furthermore, Consequently, In addition).')">
+                Take Challenge
+              </button>
+            </div>
+          </div>
+        </section>

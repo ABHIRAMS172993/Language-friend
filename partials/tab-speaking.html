@@ -1,0 +1,133 @@
+        <!-- TAB 3: SPEAKING STUDIO -->
+        <section class="tab-pane" id="pane-speaking">
+          <div class="module-header">
+            <div>
+              <h2>Speaking Studio & Pronunciation Coach</h2>
+              <p>Practice speaking with real-time Speech Recognition, syllable clarity, and live transcription feedback.
+              </p>
+            </div>
+            <div class="module-actions">
+              <div class="speaking-mode-toggle">
+                <button class="mode-btn active" id="btn-mode-read">📖 Read-Aloud Drills</button>
+                <button class="mode-btn" id="btn-mode-impromptu">🎙️ Free Speaking Practice</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="speaking-layout">
+            <!-- Mode 1: Read Aloud Prompts -->
+            <div class="speaking-card" id="speaking-read-section">
+              <div class="prompt-navigation">
+                <div class="drill-category-select">
+                  <label for="drill-topic-select">Drill Topic:</label>
+                  <select id="drill-topic-select" class="custom-select">
+                    <option value="business">Professional Meetings & Presentations</option>
+                    <option value="daily">Everyday Casual Conversations</option>
+                    <option value="idioms">Common English Idioms & Collocations</option>
+                    <option value="tongue_twisters">Pronunciation & Clarity Drills</option>
+                  </select>
+                </div>
+                <div class="drill-nav-buttons">
+                  <button class="btn btn-sm btn-outline" id="btn-prev-drill">◀ Prev</button>
+                  <span id="drill-counter" class="drill-counter-text">1 / 10</span>
+                  <button class="btn btn-sm btn-outline" id="btn-next-drill">Next ▶</button>
+                </div>
+              </div>
+
+              <div class="target-sentence-box">
+                <span class="sentence-instruction">Read this sentence aloud clearly:</span>
+                <h3 class="target-text" id="target-sentence-text">
+                  "Although we encountered several unforeseen obstacles during the rollout, our proactive communication
+                  ensured customer satisfaction."
+                </h3>
+                <div class="target-sentence-actions">
+                  <button class="btn btn-sm btn-audio" id="btn-listen-target">
+                    🔊 Listen to Native Audio
+                  </button>
+                  <span class="difficulty-tag">Intermediate B2</span>
+                </div>
+              </div>
+
+              <!-- Live Speech Recognition Area -->
+              <div class="mic-interaction-hub">
+                <div class="visualizer-wrapper">
+                  <canvas id="audio-visualizer" width="480" height="80"></canvas>
+                </div>
+
+                <div class="mic-controls">
+                  <button class="mic-btn" id="btn-toggle-mic" title="Click to start speaking"
+                    aria-label="Toggle microphone">
+                    <svg class="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" x2="12" y1="19" y2="22" />
+                    </svg>
+                  </button>
+                  <span id="mic-status-label">Click to Start Speaking</span>
+                </div>
+
+                <!-- Real-time transcript feedback -->
+                <div class="live-transcript-box">
+                  <div class="transcript-header">
+                    <span>What we heard:</span>
+                    <span id="speech-accuracy-badge" class="accuracy-badge">Accuracy: --%</span>
+                  </div>
+                  <div class="transcript-diff" id="speech-diff-output">
+                    <span class="text-placeholder">Your voice will be transcribed here in real-time...</span>
+                  </div>
+                </div>
+
+                <!-- Pronunciation suggestions -->
+                <div class="speech-tips-box" id="speech-tips-container" style="display:none;">
+                  <div class="tips-title">💡 Pronunciation & Pace Advice:</div>
+                  <div class="tips-content" id="speech-tips-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Free Speaking / Impromptu Prompt Card -->
+            <div class="speaking-card" id="speaking-impromptu-section" style="display:none;">
+              <div class="impromptu-prompt-card">
+                <span class="prompt-badge">1-Minute Impromptu Speech</span>
+                <h3 id="impromptu-question">"What is one technology invention you cannot live without, and why?"</h3>
+                <p>Press <strong>Start Speaking</strong>, talk continuously for 30–60 seconds on the topic above.
+                  Fluently will transcribe your speech and critique your pace, grammar, and vocabulary.</p>
+                <div class="timer-display" id="speaking-timer">00:00</div>
+                <div class="impromptu-actions">
+                  <button class="btn btn-outline" id="btn-new-impromptu-topic">🎲 New Prompt</button>
+                  <button class="btn btn-primary" id="btn-toggle-impromptu-rec">🎙️ Start Speaking (60s)</button>
+                </div>
+              </div>
+
+              <!-- Impromptu Transcript & Evaluation -->
+              <div class="live-transcript-box" id="impromptu-result-box" style="display:none;">
+                <div class="transcript-header">
+                  <span>Transcribed Speech:</span>
+                  <span id="impromptu-accuracy-badge" class="accuracy-badge">Status: Complete</span>
+                </div>
+                <div class="transcript-diff" id="impromptu-transcript-text">
+                  <span class="text-placeholder">Your speech will appear here...</span>
+                </div>
+                <div class="impromptu-feedback-grid" id="impromptu-metrics-grid">
+                  <div class="impromptu-metric-card">
+                    <span>Speaking Pace</span>
+                    <strong id="impromptu-wpm">-- WPM</strong>
+                  </div>
+                  <div class="impromptu-metric-card">
+                    <span>Total Words</span>
+                    <strong id="impromptu-words">0</strong>
+                  </div>
+                  <div class="impromptu-metric-card">
+                    <span>Grammar Score</span>
+                    <strong id="impromptu-grammar-score">--%</strong>
+                  </div>
+                  <div class="impromptu-metric-card">
+                    <span>Fluency Rating</span>
+                    <strong id="impromptu-fluency-grade">B2</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
