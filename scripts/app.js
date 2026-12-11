@@ -367,7 +367,7 @@ async function loadHtmlPartials() {
   await Promise.all(
     placeholders.map(async (el) => {
       const path = el.getAttribute('data-include');
-      const response = await fetch(path);
+      const response = await fetch(path, { cache: 'no-store' });
       if (!response.ok) {
         throw new Error(`Failed to load HTML partial: ${path} (${response.status})`);
       }
