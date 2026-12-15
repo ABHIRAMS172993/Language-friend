@@ -590,6 +590,172 @@ Return ONLY a JSON array with exactly 3 strings. Example:
     const randomIndex = Math.floor(Math.random() * scenarioBanks.length);
     return scenarioBanks[randomIndex];
   }
+
+  async generateVocabQuizQuestions(count = 5, level = 'B2', topic = 'mixed') {
+    await this.ready;
+
+    const topicLabels = {
+      mixed: 'varied everyday, professional, and academic English contexts',
+      business: 'business, workplace communication, and leadership',
+      academic: 'academic writing, formal essays, and critical thinking',
+      idioms: 'idiomatic expressions, phrasal verbs, and natural collocations'
+    };
+    const topicDesc = topicLabels[topic] || topicLabels.mixed;
+    const randomSeed = Math.floor(Math.random() * 100000);
+
+    if (this.apiKey && this.engine !== 'smart-local') {
+      try {
+        const prompt = `You are an expert English vocabulary coach.
+Generate ${count} randomized multiple-choice English vocabulary and sentence-completion questions for a ${level} learner.
+Theme: ${topicDesc}. Randomization seed: ${randomSeed}.
+
+Mix these two styles:
+1. Sentence completion with a clear blank "_____" where the learner chooses the best-fitting word or collocation.
+2. Vocabulary in context (e.g. choosing the closest synonym or most precise word for a sentence).
+
+Return ONLY a valid JSON array of ${count} objects with this exact schema:
+[
+  {
+    "category": "Sentence Completion" | "Vocabulary" | "Collocation",
+    "question": "The committee reached a _____ decision after hours of intense debate.",
+    "options": ["unanimous", "monotonous", "ambiguous", "superficial"],
+    "correctIndex": 0,
+    "explanation": "Unanimous means everyone fully agrees, which fits a committee decision after debate."
+  }
+]
+Ensure every question has exactly 4 distinct options, a valid correctIndex (0-3), and no duplicate questions.`;
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(this.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.9 }
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleanJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+          const arrMatch = cleanJson.match(/\[[\s\S]*\]/);
+          if (arrMatch) {
+            const parsed = JSON.parse(arrMatch[0]);
+            const valid = parsed.filter(q =>
+              q &&
+              typeof q.question === 'string' &&
+              Array.isArray(q.options) &&
+              q.options.length === 4 &&
+              Number.isInteger(q.correctIndex) &&
+              q.correctIndex >= 0 &&
+              q.correctIndex < 4
+            );
+            if (valid.length > 0) {
+              return { source: 'gemini', questions: valid.slice(0, count) };
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('Gemini quiz generation failed, using local fallback bank:', e);
+      }
+    }
+
+    const fallbackBank = [
+      {
+        category: 'Sentence Completion',
+        question: 'Despite several unforeseen delays, the engineering team remained _____ and delivered the release on schedule.',
+        options: ['resilient', 'complacent', 'erratic', 'negligent'],
+        correctIndex: 0,
+        explanation: 'Resilient means able to recover quickly from difficulties, which fits overcoming delays.'
+      },
+      {
+        category: 'Collocation',
+        question: 'The new onboarding guide is designed to _____ light on common workflow bottlenecks.',
+        options: ['shed', 'pour', 'drop', 'spill'],
+        correctIndex: 0,
+        explanation: '"Shed light on" is the standard English collocation meaning to clarify or explain something.'
+      },
+      {
+        category: 'Vocabulary',
+        question: 'Her presentation was remarkably _____; she explained a complex architecture in under five minutes.',
+        options: ['concise', 'verbose', 'ambiguous', 'redundant'],
+        correctIndex: 0,
+        explanation: 'Concise means giving a lot of information clearly and in few words.'
+      },
+      {
+        category: 'Sentence Completion',
+        question: 'Before signing the agreement, our legal team had to _____ every clause carefully.',
+        options: ['scrutinize', 'skim', 'disregard', 'improvise'],
+        correctIndex: 0,
+        explanation: 'Scrutinize means to examine or inspect closely and thoroughly.'
+      },
+      {
+        category: 'Vocabulary',
+        question: 'The manager offered _____ feedback that helped the intern improve without feeling discouraged.',
+        options: ['constructive', 'hostile', 'trivial', 'vague'],
+        correctIndex: 0,
+        explanation: 'Constructive feedback is helpful, specific, and intended to promote improvement.'
+      },
+      {
+        category: 'Sentence Completion',
+        question: 'Replacing manual spreadsheets with automated dashboards helped _____ the reporting process.',
+        options: ['streamline', 'complicate', 'obstruct', 'postpone'],
+        correctIndex: 0,
+        explanation: 'Streamline means to make a system or process simpler, faster, and more efficient.'
+      },
+      {
+        category: 'Collocation',
+        question: 'We need to _____ a balance between shipping new features quickly and maintaining code quality.',
+        options: ['strike', 'hit', 'push', 'throw'],
+        correctIndex: 0,
+        explanation: '"Strike a balance" is the natural idiom for finding a fair compromise between two demands.'
+      },
+      {
+        category: 'Vocabulary',
+        question: 'Because the instructions were _____, half the participants interpreted them differently.',
+        options: ['ambiguous', 'explicit', 'coherent', 'unanimous'],
+        correctIndex: 0,
+        explanation: 'Ambiguous means open to more than one interpretation or unclear.'
+      },
+      {
+        category: 'Sentence Completion',
+        question: 'Regularly reviewing vocabulary flashcards has a _____ effect on long-term retention.',
+        options: ['cumulative', 'fleeting', 'detrimental', 'negligible'],
+        correctIndex: 0,
+        explanation: 'Cumulative means increasing by successive additions over time.'
+      },
+      {
+        category: 'Collocation',
+        question: 'During the Q&A session, the speaker _____ an insightful point about remote collaboration.',
+        options: ['raised', 'lifted', 'elevated', 'climbed'],
+        correctIndex: 0,
+        explanation: '"Raise a point" is the standard collocation for bringing up an idea in discussion.'
+      }
+    ];
+
+    // Fisher-Yates shuffle for randomized order
+    const shuffled = [...fallbackBank];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    const picked = shuffled.slice(0, count).map((item) => {
+      const correctWord = item.options[item.correctIndex];
+      const opts = [...item.options];
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      return {
+        ...item,
+        options: opts,
+        correctIndex: opts.indexOf(correctWord)
+      };
+    });
+
+    return { source: 'local', questions: picked };
+  }
 }
 
 window.aiService = new AIService();

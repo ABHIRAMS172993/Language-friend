@@ -88,6 +88,7 @@ class FluentlyApp {
     window.readingLounge = new ReadingLounge();
     window.dialoguePartner = new DialoguePartner();
     window.vocabStudio = new FlashcardStudio();
+    window.quizStudio = new QuizStudio();
   }
 
   initNavigation() {

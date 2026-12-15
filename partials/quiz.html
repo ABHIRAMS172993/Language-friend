@@ -1,0 +1,79 @@
+<!-- TAB 7: AI VOCABULARY & COMPLETION QUIZ -->
+<section class="tab-pane" id="pane-quiz">
+    <div class="module-header">
+        <div>
+            <h2>AI Vocabulary &amp; Sentence Quiz</h2>
+            <p>Test your vocabulary and sentence completion with randomized questions generated on demand by AI.</p>
+        </div>
+        <div class="module-actions">
+            <select id="quiz-level-select" class="custom-select" title="Difficulty Level">
+                <option value="B1">Intermediate (B1)</option>
+                <option value="B2" selected>Upper-Intermediate (B2)</option>
+                <option value="C1">Advanced (C1)</option>
+            </select>
+            <select id="quiz-topic-select" class="custom-select" title="Quiz Theme">
+                <option value="mixed" selected>Mixed Vocabulary</option>
+                <option value="business">Business &amp; Career</option>
+                <option value="academic">Academic &amp; Formal</option>
+                <option value="idioms">Idioms &amp; Collocations</option>
+            </select>
+            <button class="btn btn-primary" id="btn-generate-quiz">✨ Generate New AI Quiz</button>
+        </div>
+    </div>
+
+    <!-- Quiz Status & Progress Bar -->
+    <div class="ai-quiz-topbar">
+        <div class="ai-quiz-progress-info">
+            <span id="ai-quiz-counter">Question 1 of 5</span>
+            <span class="ai-quiz-source-badge" id="ai-quiz-source-badge">Gemini AI</span>
+        </div>
+        <div class="ai-quiz-score-pill">
+            Score: <strong id="ai-quiz-score">0</strong> / <span id="ai-quiz-total">5</span>
+        </div>
+    </div>
+
+    <div class="ai-quiz-progress-track">
+        <div class="ai-quiz-progress-fill" id="ai-quiz-progress-fill" style="width: 0%;"></div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="ai-quiz-card ai-quiz-loading" id="ai-quiz-loading" style="display: none;">
+        <div class="ai-quiz-spinner"></div>
+        <h3>Generating fresh vocabulary questions with AI...</h3>
+        <p>Crafting randomized sentence completions and context challenges.</p>
+    </div>
+
+    <!-- Active Question Card -->
+    <div class="ai-quiz-card" id="ai-quiz-question-card">
+        <div class="ai-quiz-category-row">
+            <span class="ai-quiz-category-tag" id="ai-quiz-category">Sentence Completion</span>
+        </div>
+
+        <h3 class="ai-quiz-question-text" id="ai-quiz-question-text">
+            Click "Generate New AI Quiz" to begin!
+        </h3>
+
+        <div class="ai-quiz-options" id="ai-quiz-options">
+            <!-- Option buttons injected via quiz.js -->
+        </div>
+
+        <div class="ai-quiz-feedback" id="ai-quiz-feedback" style="display: none;">
+            <div class="ai-quiz-feedback-title" id="ai-quiz-feedback-title"></div>
+            <p class="ai-quiz-feedback-desc" id="ai-quiz-feedback-desc"></p>
+        </div>
+
+        <div class="ai-quiz-footer">
+            <button class="btn btn-primary" id="btn-next-quiz-question" style="display: none;">Next Question →</button>
+        </div>
+    </div>
+
+    <!-- Quiz Summary Card -->
+    <div class="ai-quiz-card ai-quiz-summary" id="ai-quiz-summary" style="display: none;">
+        <div class="ai-quiz-summary-icon" id="ai-quiz-summary-icon">🏆</div>
+        <h3 id="ai-quiz-summary-title">Quiz Complete!</h3>
+        <p class="ai-quiz-summary-stats" id="ai-quiz-summary-stats">You scored 0 out of 5 (0%)</p>
+        <div class="ai-quiz-summary-actions">
+            <button class="btn btn-primary" id="btn-retry-ai-quiz">✨ Generate Another AI Quiz</button>
+        </div>
+    </div>
+</section>
